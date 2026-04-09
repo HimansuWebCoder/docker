@@ -1,0 +1,20 @@
+# use an official image of Node.js runtime
+FROM node:24-alpine
+
+# set the working directory inside the container
+WORKDIR /app
+
+# copy all package.json files in the working directory
+COPY package*.json ./
+
+# install dependencies
+RUN npm install
+
+COPY . .
+
+ENV PORT=3000
+
+# you can run also npm run start however you want
+CMD ["node", "index.js"]
+
+
